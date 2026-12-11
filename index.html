@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project ChromaOS — 面向安卓硬件的桌面系统裸金属移植层</title>
+  <meta name="description" content="Project ChromaOS 是一个面向 ARM64 安卓平板与手机的通用裸金属移植框架，基于主线 Linux 内核、UEFI 与原生容器，在真机硬件上同时运行桌面环境、Linux 与安卓应用。" />
+  <link rel="canonical" href="https://code002.xyz/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://code002.xyz/" />
+  <meta property="og:title" content="Project ChromaOS — Android Silicon Bare-Metal Portability Layer" />
+  <meta property="og:description" content="Universal bare-metal portability layer for running openFyde, FydeOS (ARM64), and mainline Linux desktops on unlocked Android hardware." />
+  <meta property="og:image" content="https://code002.xyz/assets/media/01-cover.jpg" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/logo.png" alt="Project ChromaOS Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Project ChromaOS</span>
+          <span class="brand-tag" data-i18n="brandTag">Bare-Metal Portability Layer</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#features" data-i18n="navFeatures">核心特性</a>
+        <a href="#architecture" data-i18n="navArch">架构</a>
+        <a href="#showcase" data-i18n="navShowcase">实机演示</a>
+        <a href="#hardware" data-i18n="navHardware">硬件适配</a>
+        <a href="#repos" data-i18n="navRepos">开源仓库</a>
+        <a href="#quickstart" data-i18n="navQuick">快速构建</a>
+        <a href="https://github.com/Project-ChromaOS/docs" target="_blank" rel="noopener noreferrer" data-i18n="navDocs">移植文档 ↗</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-ghost btn-sm" id="langToggle" aria-label="Switch language">EN</button>
+        <a href="https://github.com/Project-ChromaOS" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">GitHub</a>
+        <button type="button" class="nav-burger" id="navBurger" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="pill">
+          <span class="dot"></span>
+          <span data-i18n="heroBadge">ARM64 裸金属硬件移植层 · 骁龙 8 至尊版首发参考实现</span>
+        </div>
+        <h1 data-i18n="heroTitle">让开源桌面系统<br /><span class="gradient-text">真机裸金属运行于安卓硬件</span></h1>
+        <p class="hero-lead" data-i18n="heroLead">
+          Project ChromaOS 是一套解耦硬件驱动与上层系统的通用移植与构建框架，无需替换 <code>uefi_a / dtbo_a</code> 分区，通过非破坏式 <strong>Visor 双系统引导</strong>、近主线 <strong>Linux 7.4</strong> 内核与原生 <strong>Vulkan / Xwayland</strong> 容器，在一台安卓平板上原生并行桌面系统、Linux（Steam / Proton ARM64）与 Android 应用。
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#quickstart" class="btn-primary" data-i18n="ctaBuild">开始构建</a>
+          <a href="https://github.com/Project-ChromaOS/docs" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-i18n="ctaDocs">阅读移植手册</a>
+          <button type="button" class="btn-ghost copy-qq" data-qq="1092274657">
+            <span data-i18n="ctaQQ">QQ 交流群：1092274657</span>
+          </button>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>Linux 7.4-rc6</strong>
+            <span data-i18n="mKernel">近主线内核与 DTS</span>
+          </div>
+          <div class="metric">
+            <strong>Adreno 830</strong>
+            <span data-i18n="mGpu">开源 drm/msm + Turnip</span>
+          </div>
+          <div class="metric">
+            <strong>3-in-1</strong>
+            <span data-i18n="mThree">Windows / Linux / Android</span>
+          </div>
+          <div class="metric">
+            <strong>Visor</strong>
+            <span data-i18n="mBoot">无损双系统共存</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <figure class="hero-card lightbox-trigger" data-src="assets/media/01-cover.jpg" data-caption="Project ChromaOS · 小米平板 8 Pro（SM8750）Windows / Linux / Android 同机实拍">
+          <img src="assets/media/01-cover.jpg" alt="Project ChromaOS running on Xiaomi Pad 8 Pro" loading="eager" />
+          <figcaption>
+            <span class="badge-live">LIVE HARDWARE</span>
+            <span data-i18n="heroCap">Xiaomi Pad 8 Pro (piano / SM8750) 真机实拍</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Compliance / Positioning Banner -->
+    <section class="container">
+      <div class="notice-banner">
+        <div class="notice-icon">⚖️</div>
+        <div class="notice-body">
+          <strong data-i18n="noticeTitle">项目定位与合规声明</strong>
+          <p data-i18n="noticeBody">
+            Project ChromaOS 是独立的开源硬件适配层与 Armbian 风格构建工具，<strong>不是任何系统的衍生发行版，仓库内也不包含或二次分发任何专有系统镜像</strong>。所有脚本支持用户自行提供合规开源目标镜像（如 <strong>openFyde</strong>、官方未修改的 <strong>VMware ARM64</strong> 镜像或主线 Linux 根文件系统）在本地完成硬件注入与验证。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Pillars -->
+    <section id="features" class="section container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="secPillarsTag">CORE DESIGN</span>
+        <h2 data-i18n="secPillarsTitle">为什么构建 Project ChromaOS</h2>
+        <p data-i18n="secPillarsSub">把数百 GB 的上层系统编译与特定设备驱动彻底解耦，让每台新设备的适配专注于内核、固件与板级配置。</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card">
+          <div class="card-icon">🧩</div>
+          <h3 data-i18n="p1Title">零源码重编译</h3>
+          <p data-i18n="p1Body">无需为每款机型重编数百 GB 的 ChromiumOS/openFyde 用户态，直接由动态二进制与配置修补器（<code>patchers.py</code>）适配标准镜像。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🛡️</div>
+          <h3 data-i18n="p2Title">无损 Visor 双系统</h3>
+          <p data-i18n="p2Body">仅向 <code>boot_a/boot_b</code> 注入按键 <code>selector</code> 与 <code>Mu-Silicium UEFI</code>，不动 <code>uefi_a/dtbo_a</code>，保留原厂澎湃 OS 随时切换。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">⚡</div>
+          <h3 data-i18n="p3Title">无 KVM 原生 Linux 容器</h3>
+          <p data-i18n="p3Body">通过 <code>cros-container</code>（<code>unshare + pivot_root</code>）在未开放 KVM 的商用硬件上直接挂载 Debian 13 与宿主机 Vulkan / Wayland。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">📦</div>
+          <h3 data-i18n="p4Title">Armbian 式多设备架构</h3>
+          <p data-i18n="p4Body">用声明式 <code>device.yaml</code>、分层 Kconfig、SoC 共享 GPU 配置文件与去重固件池管理不同板型，一键校验打包。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section id="architecture" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">ARCHITECTURE</span>
+        <h2 data-i18n="secArchTitle">分层构建与启动架构</h2>
+        <p data-i18n="secArchSub">由 <code>build/compile.sh</code> 统一调度六个独立层，输出可直接刷写的 <code>ESP + loopback / raw GPT</code> 发布包。</p>
+      </div>
+
+      <div class="arch-flow">
+        <div class="arch-node accent">
+          <span class="arch-step">01</span>
+          <h4>UEFI-ChromaOS</h4>
+          <p data-i18n="aUefi">Mu-Silicium + 按键 selector + Visor 启动菜单</p>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">
+          <span class="arch-step">02</span>
+          <h4>linux-chromaos</h4>
+          <p data-i18n="aKernel">Linux 7.4-rc6 ARM64 内核、DTS 与分层配置</p>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">
+          <span class="arch-step">03</span>
+          <h4>firmware + device-*</h4>
+          <p data-i18n="aFw">去重固件集合、UCM2 音频与触摸守护进程</p>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">
+          <span class="arch-step">04</span>
+          <h4>ChromaOS + soc/</h4>
+          <p data-i18n="aCore">静态 initramfs、动态修补器与 Mesa Turnip GPU 层</p>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node accent">
+          <span class="arch-step">05</span>
+          <h4>cros-container</h4>
+          <p data-i18n="aCc">Debian 13 + Xwayland + Proton ARM64 图形加速</p>
+        </div>
+      </div>
+
+      <div class="card arch-wide">
+        <img src="assets/media/09-project-architecture.jpg" alt="Project ChromaOS 9-repository architecture" class="arch-img lightbox-trigger" data-src="assets/media/09-project-architecture.jpg" data-caption="Project ChromaOS 九仓库模块化架构总览" />
+      </div>
+    </section>
+
+    <!-- Hardware Showcase Gallery -->
+    <section id="showcase" class="section container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="secShowTag">VERIFIED ON REAL HARDWARE</span>
+        <h2 data-i18n="secShowTitle">小米平板 8 Pro 真机实拍</h2>
+        <p data-i18n="secShowSub">非云电脑、非远程串流：全部在骁龙 8 至尊版真机本地运行。点击图片可放大查看细节。</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-item lightbox-trigger" data-src="assets/media/02-fydeos-desktop.jpg" data-caption="完整桌面环境：3200×2136 NT36532 双 DSI 屏幕驱动、Wi-Fi 7 与电源控制">
+          <img src="assets/media/02-fydeos-desktop.jpg" alt="Desktop UI running natively" loading="lazy" />
+          <figcaption>
+            <strong data-i18n="g1Title">桌面环境直出</strong>
+            <span data-i18n="g1Desc">3200×2136 原生显示、Wi-Fi 7 与蓝牙</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item lightbox-trigger" data-src="assets/media/03-android-genshin.jpg" data-caption="Android 子系统（ARC++）：通过 binderfs + vkms 与 Turnip GPU 在桌面内运行安卓游戏">
+          <img src="assets/media/03-android-genshin.jpg" alt="Android subsystem Genshin Impact" loading="lazy" />
+          <figcaption>
+            <strong data-i18n="g2Title">Android 子系统</strong>
+            <span data-i18n="g2Desc">同屏窗口化运行安卓应用与《原神》</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item lightbox-trigger" data-src="assets/media/04-linux-gpu-steam.jpg" data-caption="cros-container 原生 Debian 13 容器 + Steam ARM64 + Turnip Vulkan">
+          <img src="assets/media/04-linux-gpu-steam.jpg" alt="Linux container and Steam ARM64" loading="lazy" />
+          <figcaption>
+            <strong data-i18n="g3Title">原生 Linux 容器 + Steam</strong>
+            <span data-i18n="g3Desc">共享宿主机 DRM/Vulkan，支持 xwayland-run</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item lightbox-trigger" data-src="assets/media/05-gpu-furmark-vkmark.jpg" data-caption="Adreno 830 GPU 实测：FurMark VK 与 vkmark（开源 drm/msm + Mesa Turnip）">
+          <img src="assets/media/05-gpu-furmark-vkmark.jpg" alt="FurMark VK and vkmark benchmark" loading="lazy" />
+          <figcaption>
+            <strong data-i18n="g4Title">Adreno 830 GPU 基准实测</strong>
+            <span data-i18n="g4Desc">开源 Turnip 驱动跑 FurMark VK / vkmark</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item lightbox-trigger" data-src="assets/media/06-pc-cyberpunk-2077.jpg" data-caption="Proton ARM64 + FEX + Turnip：《赛博朋克 2077》实机运行（HUD 监控帧率）">
+          <img src="assets/media/06-pc-cyberpunk-2077.jpg" alt="Cyberpunk 2077 on Xiaomi Pad 8 Pro" loading="lazy" />
+          <figcaption>
+            <strong data-i18n="g5Title">PC 3A：《赛博朋克 2077》</strong>
+            <span data-i18n="g5Desc">Proton + Turnip 本地渲染实机画面</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item lightbox-trigger" data-src="assets/media/07-pc-resident-evil-9.jpg" data-caption="Proton ARM64 + Turnip：《生化危机 9：安魂曲》实机测试">
+          <img src="assets/media/07-pc-resident-evil-9.jpg" alt="Resident Evil Requiem on tablet" loading="lazy" />
+          <figcaption>
+            <strong data-i18n="g6Title">PC 大作：《生化危机 9》</strong>
+            <span data-i18n="g6Desc">高画质 30+ FPS 稳定输出与手柄适配</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item lightbox-trigger" data-src="assets/media/08-pc-stellar-blade.jpg" data-caption="Proton ARM64 + Turnip：《剑星》实机运行画面">
+          <img src="assets/media/08-pc-stellar-blade.jpg" alt="Stellar Blade on tablet" loading="lazy" />
+          <figcaption>
+            <strong data-i18n="g7Title">PC 大作：《剑星》</strong>
+            <span data-i18n="g7Desc">40+ FPS 实机渲染，支持独立分辨率缩放</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Hardware Support Matrix -->
+    <section id="hardware" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">REFERENCE BOARD</span>
+        <h2 data-i18n="secHwTitle">参考硬件支持矩阵：Xiaomi Pad 8 Pro (<code>piano</code>)</h2>
+        <p data-i18n="secHwSub">完全基于近主线 Linux 7.4-rc6 与开源用户态驱动，不依赖下游闭源 <code>kgsl-3d0</code>。</p>
+      </div>
+
+      <div class="table-wrap card">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thSub">子系统</th>
+              <th data-i18n="thChip">硬件 / 芯片</th>
+              <th data-i18n="thDrv">内核驱动与组件</th>
+              <th data-i18n="thNote">说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SoC &amp; CPU</strong></td>
+              <td>Qualcomm SM8750 (Snapdragon 8 Elite)</td>
+              <td><code>arm64</code> + <code>cpuidle.governor=teo</code></td>
+              <td data-i18n="hwSoc">8 核 ARM64，UFS 内置启动无须额外 initrd 模块</td>
+            </tr>
+            <tr>
+              <td><strong>GPU</strong></td>
+              <td>Adreno 830 (<code>3d00000.gpu</code>)</td>
+              <td><code>drm/msm</code> + Mesa Turnip / Freedreno</td>
+              <td data-i18n="hwGpu">共享于 <code>soc/qcom-adreno</code> 配置层</td>
+            </tr>
+            <tr>
+              <td data-i18n="hwDispCol"><strong>显示与触控</strong></td>
+              <td>Novatek NT36532 双 DSI + <code>spi1.0</code> THP</td>
+              <td><code>panel-novatek-nt36532</code> + <code>piano-touchd</code></td>
+              <td data-i18n="hwDisp">3200×2136 高刷屏，用户态 <code>uinput</code> 多指触控</td>
+            </tr>
+            <tr>
+              <td><strong>Wi-Fi 7 &amp; BT</strong></td>
+              <td>Qualcomm WCN7860 hw2.0 (<code>17cb:110e</code>)</td>
+              <td><code>ath12k_wifi7_pci</code> + <code>hci_uart</code> (QCA)</td>
+              <td data-i18n="hwWifi">独立维护在 <code>Project-ChromaOS/firmware</code></td>
+            </tr>
+            <tr>
+              <td data-i18n="hwAudCol"><strong>音频与编解码</strong></td>
+              <td>ADSP Q6APM + 4× FS19xx + Iris VPU35</td>
+              <td><code>snd_soc_sc8280xp</code> + <code>qcom_iris</code></td>
+              <td data-i18n="hwAud">完整四扬声器 UCM2 与硬解固件支持</td>
+            </tr>
+            <tr>
+              <td data-i18n="hwPeriCol"><strong>外设与按键</strong></td>
+              <td>Nanosic WN8030 键盘/笔坞 + USB-C DP AltMode</td>
+              <td><code>hid_nanosic_wn8030</code> + <code>pmic_glink_altmode</code></td>
+              <td data-i18n="hwPeri">支持平板模式切换、磁吸笔供电与双电芯电量计</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Repositories -->
+    <section id="repos" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">OPEN SOURCE</span>
+        <h2 data-i18n="secRepoTitle">核心开源仓库</h2>
+        <p data-i18n="secRepoSub">所有组件按职责拆分在 <code>github.com/Project-ChromaOS</code> 组织下，均配有 CI 校验。</p>
+      </div>
+
+      <div class="repo-grid">
+        <a href="https://github.com/Project-ChromaOS/build" target="_blank" rel="noopener noreferrer" class="repo-card">
+          <div class="repo-top"><strong>build</strong><span class="repo-lang">Bash / Python</span></div>
+          <p data-i18n="rBuild">统一多设备元构建系统（<code>./compile.sh</code>）与 Docker 构建环境。</p>
+        </a>
+        <a href="https://github.com/Project-ChromaOS/ChromaOS" target="_blank" rel="noopener noreferrer" class="repo-card">
+          <div class="repo-top"><strong>ChromaOS</strong><span class="repo-lang">Python / C</span></div>
+          <p data-i18n="rCore">通用静态 <code>initramfs</code>、ELF/ARC++ 动态修补器与 GPT/ESP 打包校验器。</p>
+        </a>
+        <a href="https://github.com/Project-ChromaOS/UEFI-ChromaOS" target="_blank" rel="noopener noreferrer" class="repo-card">
+          <div class="repo-top"><strong>UEFI-ChromaOS</strong><span class="repo-lang">EDK2 / Visor</span></div>
+          <p data-i18n="rUefi">基于 <code>Mu-Silicium</code> 与按键 <code>selector</code> 的无损双系统 UEFI 引导包。</p>
+        </a>
+        <a href="https://github.com/Project-ChromaOS/linux-chromaos" target="_blank" rel="noopener noreferrer" class="repo-card">
+          <div class="repo-top"><strong>linux-chromaos</strong><span class="repo-lang">Linux 7.4-rc6</span></div>
+          <p data-i18n="rKernel">近主线 ARM64 内核树、设备树（DTS）、分层 Kconfig 与打包脚本。</p>
+        </a>
+        <a href="https://github.com/Project-ChromaOS/firmware" target="_blank" rel="noopener noreferrer" class="repo-card">
+          <div class="repo-top"><strong>firmware</strong><span class="repo-lang">YAML / Python</span></div>
+          <p data-i18n="rFw">按芯片组与板型去重管理的共享 <code>/lib/firmware</code> 仓库。</p>
+        </a>
+        <a href="https://github.com/Project-ChromaOS/cros-container" target="_blank" rel="noopener noreferrer" class="repo-card">
+          <div class="repo-top"><strong>cros-container</strong><span class="repo-lang">Python / Shell</span></div>
+          <p data-i18n="rCc">无需 KVM 的 Debian 13 容器守护进程，含 <code>xwayland-run</code> 与 GPU 透传。</p>
+        </a>
+        <a href="https://github.com/Project-ChromaOS/device-xiaomi-piano" target="_blank" rel="noopener noreferrer" class="repo-card">
+          <div class="repo-top"><strong>device-xiaomi-piano</strong><span class="repo-lang">Device BSP</span></div>
+          <p data-i18n="rPiano">小米平板 8 Pro（<code>piano / sm8750</code>）参考板级配置文件与守护工具。</p>
+        </a>
+        <a href="https://github.com/Project-ChromaOS/docs" target="_blank" rel="noopener noreferrer" class="repo-card">
+          <div class="repo-top"><strong>docs</strong><span class="repo-lang">EN / 简体中文</span></div>
+          <p data-i18n="rDocs">完整架构解析、新设备移植步骤、双启动指南与故障排查手册。</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Quick Start -->
+    <section id="quickstart" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">QUICK START</span>
+        <h2 data-i18n="secQuickTitle">一条命令构建与校验</h2>
+        <p data-i18n="secQuickSub">在 Ubuntu / Debian / WSL2 环境中同步全部仓库、校验板级声明并生成可刷写镜像。</p>
+      </div>
+
+      <div class="code-card">
+        <div class="code-head">
+          <span>bash · build/compile.sh</span>
+          <button type="button" class="btn-copy" data-copy-target="#quickCode" data-i18n="copyBtn">复制命令</button>
+        </div>
+        <pre id="quickCode"><code>git clone https://github.com/Project-ChromaOS/build.git &amp;&amp; cd build
+./compile.sh BOARD=xiaomi-piano TASK=sync
+./compile.sh BOARD=xiaomi-piano TASK=validate
+sudo ./compile.sh BOARD=xiaomi-piano TASK=image VMWARE=/path/to/chromiumos.vmdk MODE=loopback SIZE_GB=20
+sudo ./compile.sh BOARD=xiaomi-piano TASK=verify</code></pre>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section id="community" class="section container">
+      <div class="community-box">
+        <div>
+          <span class="eyebrow">COMMUNITY</span>
+          <h2 data-i18n="commTitle">加入社区与设备移植交流</h2>
+          <p data-i18n="commDesc">如果你正在尝试为其他高通骁龙 / ARM64 安卓平板、手机适配桌面系统，或遇到了内核、DRM、触控与 UEFI 引导问题，欢迎加群或提 Issue 一起折腾。</p>
+        </div>
+        <div class="community-actions">
+          <button type="button" class="btn-primary copy-qq" data-qq="1092274657">
+            <span data-i18n="commBtn">复制 QQ 群号：1092274657</span>
+          </button>
+          <a href="https://github.com/Project-ChromaOS/.github/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-i18n="commContrib">贡献与新设备提交指南</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Project ChromaOS</strong> · <a href="https://code002.xyz">code002.xyz</a>
+        <p class="footer-note" data-i18n="footerNote">Open-source bare-metal portability layer. Third-party OS images and vendor firmware remain property of their respective owners.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Project-ChromaOS" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Project-ChromaOS/docs" target="_blank" rel="noopener noreferrer" data-i18n="navDocs">移植文档</a>
+        <span class="qq-chip copy-qq" data-qq="1092274657">QQ: 1092274657</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCap"></p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
