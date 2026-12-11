@@ -23,7 +23,7 @@
       heroCap: "Xiaomi Pad 8 Pro (piano / SM8750) Real Hardware",
       noticeTitle: "Project Positioning & Compliance",
       noticeBody:
-        "Project ChromaOS is an independent open-source hardware enablement layer and Armbian-style builder — <strong>not a modified OS derivative, and our repositories distribute zero proprietary OS images</strong>. Bring your own open-source target (e.g., <strong>openFyde</strong>, official unmodified <strong>VMware ARM64</strong> image, or mainline Linux rootfs) to assemble a verified bare-metal release locally.",
+        "Project ChromaOS is an independent open-source hardware enablement layer and modular multi-device builder — <strong>not a modified OS derivative, and our repositories distribute zero proprietary OS images</strong>. Bring your own open-source target (e.g., <strong>openFyde</strong>, official unmodified <strong>VMware ARM64</strong> image, or mainline Linux rootfs) to assemble a verified bare-metal release locally.",
       secPillarsTag: "CORE DESIGN",
       secPillarsTitle: "Why Project ChromaOS",
       secPillarsSub:
