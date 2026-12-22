@@ -1,6 +1,6 @@
 # Project ChromaOS Official Website
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Project-ChromaOS/ChromaOS/blob/main/LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 Static bilingual landing page (`简体中文 / English`) for [**Project ChromaOS**](https://github.com/Project-ChromaOS), hosted via **Cloudflare Pages** at [`https://code002.xyz`](https://code002.xyz).
 
