@@ -103,7 +103,9 @@
       commBtn: "Copy QQ Group: 1092274657",
       commContrib: "Contribution & New Device Guide",
       footerNote:
-        "Open-source bare-metal portability layer. Third-party OS images and vendor firmware remain property of their respective owners."
+        "Open-source bare-metal portability layer. Third-party OS images and vendor firmware remain property of their respective owners.",
+      footerSponsor:
+        'Package mirror infrastructure (<a href="https://repo.code002.xyz" target="_blank" rel="noopener noreferrer">repo.code002.xyz</a>) is generously sponsored by <a href="https://www.jtti.cc" target="_blank" rel="noopener noreferrer">Jtti</a>.'
     }
   };
 

@@ -696,6 +696,12 @@ td strong {
   font-size: 0.84rem;
 }
 
+.footer-note a {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .footer-links {
   display: flex;
   align-items: center;
