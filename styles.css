@@ -867,6 +867,15 @@ html.dark .pill-btn--brand:hover {
   text-underline-offset: 2px;
 }
 
+.flat-box a.pill-btn {
+  text-decoration: none;
+  color: var(--c-text-1);
+}
+
+.flat-box a.pill-btn--brand {
+  color: #ffffff;
+}
+
 .box-actions {
   margin-top: 14px;
   display: flex;
