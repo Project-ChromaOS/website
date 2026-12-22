@@ -1,0 +1,218 @@
+/* Exact UniXNU-inspired VitePress royal cobalt theme tokens */
+:root {
+  --vp-c-brand-1: #2a5bd7;
+  --vp-c-brand-2: #1f4ec4;
+  --vp-c-brand-3: #1a43a9;
+  --vp-c-brand-soft: rgba(42, 91, 215, 0.09);
+
+  --vp-font-family-base: "Punctuation SC", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI",
+    "Noto Sans SC", sans-serif;
+  --vp-font-family-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --vp-button-brand-bg: #1e46b8;
+  --vp-button-brand-hover-bg: #173a9e;
+  --vp-button-brand-active-bg: #143288;
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #ffffff;
+}
+
+html.dark {
+  --vp-c-brand-1: #7fa2ff;
+  --vp-c-brand-2: #6b91f5;
+  --vp-c-brand-3: #5a80e8;
+  --vp-c-brand-soft: rgba(127, 162, 255, 0.12);
+
+  --vp-button-brand-bg: #2a5bd7;
+  --vp-button-brand-hover-bg: #1f4ec4;
+  --vp-button-brand-active-bg: #1a43a9;
+  --vp-button-brand-text: #ffffff;
+}
+
+/* Navbar monochrome prism emblem */
+.chroma-nav-mark {
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  color: var(--vp-c-text-1);
+  flex-shrink: 0;
+}
+
+/* UniXNU-style crisp 3x2 uniform pill button grid on Home Hero */
+.VPHero .actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 192px));
+  gap: 12px;
+  margin: -6px;
+  padding-top: 28px;
+}
+
+.VPHero .actions .action {
+  padding: 6px;
+}
+
+.VPHero .actions .VPButton {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.VPHero .text {
+  font-size: clamp(36px, 4.3vw, 54px);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: var(--vp-c-text-1);
+}
+
+.VPHero .tagline {
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.6;
+  max-width: 576px;
+}
+
+/* Home content area spacing matching UniXNU */
+.VPHome .vp-doc {
+  margin-top: 8px;
+}
+
+.chroma-status-card {
+  padding: 18px 22px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  margin-bottom: 16px;
+}
+
+.chroma-status-card strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  margin-bottom: 4px;
+}
+
+.chroma-status-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+}
+
+/* Top announcement banner above hero */
+.chroma-notice-wrap {
+  max-width: calc(var(--vp-layout-max-width, 1440px) - 64px);
+  margin: 0 auto;
+  padding: calc(var(--vp-nav-height) + 24px) 64px 0;
+}
+
+.chroma-notice-inner {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 15px 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(42, 91, 215, 0.28);
+  border-left: 3px solid var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+html.dark .chroma-notice-inner {
+  border-color: rgba(127, 162, 255, 0.3);
+  border-left-color: var(--vp-c-brand-1);
+}
+
+.chroma-notice-inner strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  margin-bottom: 3px;
+}
+
+.chroma-notice-inner p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--vp-c-text-1);
+}
+
+.chroma-notice-inner a {
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Avoid double top padding on VPHero when notice banner sits above it */
+.VPHome .VPHero {
+  padding-top: 52px;
+  padding-bottom: 52px;
+}
+
+/* Subtle inline code style matching UniXNU */
+.vp-doc :not(pre) > code {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg-soft);
+}
+
+/* Clean right-column monochrome prism emblem */
+.chroma-emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--vp-c-text-1);
+  user-select: none;
+}
+
+.chroma-emblem svg {
+  width: min(100%, 248px);
+  height: auto;
+}
+
+.chroma-emblem-label {
+  margin-top: 10px;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--vp-c-text-1);
+}
+
+/* Responsive hero & notice padding */
+@media (max-width: 959px) {
+  .chroma-notice-wrap {
+    padding: calc(var(--vp-nav-height) + 18px) 24px 0;
+  }
+
+  .VPHome .VPHero {
+    padding-top: 32px;
+    padding-bottom: 36px;
+  }
+
+  .chroma-emblem svg {
+    width: 150px;
+  }
+
+  .chroma-emblem-label {
+    font-size: 26px;
+  }
+
+  .VPHero .actions {
+    justify-content: center;
+    grid-template-columns: repeat(3, minmax(0, 170px));
+  }
+}
+
+@media (max-width: 639px) {
+  .chroma-notice-wrap {
+    padding: calc(var(--vp-nav-height) + 14px) 16px 0;
+  }
+
+  .VPHero .actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
