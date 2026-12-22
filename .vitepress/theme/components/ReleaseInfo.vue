@@ -53,7 +53,7 @@ onMounted(async () => {
         <span class="ri-tag">{{ tag }}</span>
         <span class="ri-size">{{ sizeText }}</span>
         <span v-if="liveLoaded && downloads !== null" class="ri-dl">
-          {{ isEn ? `${downloads} downloads (GitHub live)` : `GitHub 实时下载：${downloads}` }}
+          {{ isEn ? `${downloads} ${downloads === 1 ? 'download' : 'downloads'} (GitHub live)` : `GitHub 实时下载：${downloads}` }}
         </span>
       </div>
       <div class="ri-actions">

@@ -85,7 +85,7 @@ html.dark {
   margin-bottom: 16px;
 }
 
-.chroma-status-card strong {
+.chroma-status-card > strong {
   display: block;
   font-size: 14px;
   font-weight: 600;
@@ -104,7 +104,7 @@ html.dark {
 .chroma-notice-wrap {
   max-width: calc(var(--vp-layout-max-width, 1440px) - 64px);
   margin: 0 auto;
-  padding: calc(var(--vp-nav-height) + 24px) 64px 0;
+  padding: 24px 64px 0;
 }
 
 .chroma-notice-inner {
@@ -144,10 +144,17 @@ html.dark .chroma-notice-inner {
   text-underline-offset: 2px;
 }
 
-/* Avoid double top padding on VPHero when notice banner sits above it */
+/* Reset VitePress VPHero negative top margin since notice banner sits above it */
 .VPHome .VPHero {
-  padding-top: 52px;
-  padding-bottom: 52px;
+  margin-top: 0 !important;
+  padding-top: 48px !important;
+  padding-bottom: 48px !important;
+}
+
+/* Keep the 4th (Status) column in hardware matrix tables from wrapping */
+.vp-doc table th:nth-child(4):last-child,
+.vp-doc table td:nth-child(4):last-child {
+  white-space: nowrap;
 }
 
 /* Subtle inline code style matching UniXNU */
@@ -185,12 +192,12 @@ html.dark .chroma-notice-inner {
 /* Responsive hero & notice padding */
 @media (max-width: 959px) {
   .chroma-notice-wrap {
-    padding: calc(var(--vp-nav-height) + 18px) 24px 0;
+    padding: 18px 24px 0;
   }
 
   .VPHome .VPHero {
-    padding-top: 32px;
-    padding-bottom: 36px;
+    padding-top: 32px !important;
+    padding-bottom: 36px !important;
   }
 
   .chroma-emblem svg {
@@ -209,7 +216,7 @@ html.dark .chroma-notice-inner {
 
 @media (max-width: 639px) {
   .chroma-notice-wrap {
-    padding: calc(var(--vp-nav-height) + 14px) 16px 0;
+    padding: 14px 16px 0;
   }
 
   .VPHero .actions {
