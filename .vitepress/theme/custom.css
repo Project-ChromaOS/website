@@ -39,24 +39,35 @@ html.dark {
   flex-shrink: 0;
 }
 
-/* UniXNU-style crisp 3x2 uniform pill button grid on Home Hero */
+/* UniXNU-style crisp 3x2 pill button grid that never clips under longer translations */
 .VPHero .actions {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 192px));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  margin: -6px;
+  margin: 0;
   padding-top: 28px;
+  max-width: 600px;
 }
 
 .VPHero .actions .action {
-  padding: 6px;
+  display: flex;
+  padding: 0;
+  min-width: 0;
 }
 
 .VPHero .actions .VPButton {
   width: 100%;
+  min-height: 40px;
+  height: auto;
+  padding: 9px 14px;
+  line-height: 1.25;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   justify-content: center;
   text-align: center;
-  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
 }
 
 .VPHero .text {
@@ -209,8 +220,9 @@ html.dark .chroma-notice-inner {
   }
 
   .VPHero .actions {
+    margin-inline: auto;
     justify-content: center;
-    grid-template-columns: repeat(3, minmax(0, 170px));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
