@@ -59,6 +59,7 @@ export default defineConfig({
           { text: '发布', link: '/release', activeMatch: '^/release' },
           { text: '安装与构建', link: '/guide/install', activeMatch: '^/guide/' },
           { text: '设备', link: '/devices/xiaomi-piano', activeMatch: '^/devices/' },
+          { text: 'Wiki', link: 'https://code002.xyz/wiki/index.php/Devices' },
           { text: '技术参考', link: '/reference/architecture', activeMatch: '^/reference/' },
           { text: '镜像源', link: 'https://repo.code002.xyz' }
         ],
@@ -134,6 +135,7 @@ export default defineConfig({
           { text: 'Release', link: '/en/release', activeMatch: '^/en/release' },
           { text: 'Guide', link: '/en/guide/install', activeMatch: '^/en/guide/' },
           { text: 'Devices', link: '/en/devices/xiaomi-piano', activeMatch: '^/en/devices/' },
+          { text: 'Wiki', link: 'https://code002.xyz/wiki/index.php/Devices' },
           { text: 'Reference', link: '/en/reference/architecture', activeMatch: '^/en/reference/' },
           { text: 'Mirror', link: 'https://repo.code002.xyz' }
         ],

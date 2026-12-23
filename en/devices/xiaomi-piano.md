@@ -1,5 +1,9 @@
 # Xiaomi Pad 8 Pro (`piano` / SM8750)
 
+::: tip Editable Devices Wiki (postmarketOS-style)
+Community-editable device matrices live on [**ChromaOS Wiki — Devices**](https://code002.xyz/wiki/index.php/Devices) ([**Xiaomi Pad 8 Pro page**](https://code002.xyz/wiki/index.php/Xiaomi_Pad_8_Pro_(xiaomi-piano))). Sign in with **GitHub** to edit or add new devices.
+:::
+
 **Xiaomi Pad 8 Pro (`piano`)** is the reference platform for Project ChromaOS and **ChromaOS 45**, powered by Snapdragon 8 Elite (SM8750) on near-mainline **Linux `7.4.0-rc6`** with fully open-source graphics, video decode, and sensor stacks — no downstream `kgsl-3d0`.
 
 ## Hardware Support Matrix

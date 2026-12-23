@@ -18,8 +18,8 @@ hero:
       text: GitHub
       link: https://github.com/Project-ChromaOS
     - theme: alt
-      text: 已支持设备
-      link: /devices/xiaomi-piano
+      text: 已支持设备 Wiki
+      link: https://code002.xyz/wiki/index.php/Devices
     - theme: alt
       text: 软件源镜像
       link: https://repo.code002.xyz

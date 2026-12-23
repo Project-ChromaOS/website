@@ -18,8 +18,8 @@ hero:
       text: GitHub
       link: https://github.com/Project-ChromaOS
     - theme: alt
-      text: Devices
-      link: /en/devices/xiaomi-piano
+      text: Devices Wiki
+      link: https://code002.xyz/wiki/index.php/Devices
     - theme: alt
       text: DNF Mirror
       link: https://repo.code002.xyz
