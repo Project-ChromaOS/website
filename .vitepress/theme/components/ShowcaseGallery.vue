@@ -94,6 +94,11 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
     <figure v-for="(shot, i) in shots" :key="shot.src" class="sg-card" @click="open(i)">
       <div class="sg-img-wrap">
         <img :src="shot.src" :alt="isEn ? shot.titleEn : shot.titleZh" loading="lazy" />
+        <span class="sg-zoom-chip" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3M11 8v6M8 11h6" />
+          </svg>
+        </span>
       </div>
       <figcaption>
         <strong>{{ isEn ? shot.titleEn : shot.titleZh }}</strong>
@@ -104,10 +109,10 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
 
   <Teleport to="body">
     <div v-if="current" class="sg-modal" role="dialog" aria-modal="true" @click.self="close">
-      <button type="button" class="sg-btn sg-close" aria-label="Close" @click="close">×</button>
-      <button type="button" class="sg-btn sg-prev" aria-label="Previous" @click="step(-1)">‹</button>
+      <button type="button" class="sg-btn sg-close" :aria-label="isEn ? 'Close' : '关闭'" @click="close">×</button>
+      <button type="button" class="sg-btn sg-prev" :aria-label="isEn ? 'Previous' : '上一张'" @click="step(-1)">‹</button>
       <img :src="current.src" :alt="isEn ? current.titleEn : current.titleZh" />
-      <button type="button" class="sg-btn sg-next" aria-label="Next" @click="step(1)">›</button>
+      <button type="button" class="sg-btn sg-next" :aria-label="isEn ? 'Next' : '下一张'" @click="step(1)">›</button>
       <p class="sg-cap">{{ isEn ? current.capEn : current.capZh }}</p>
     </div>
   </Teleport>
@@ -123,27 +128,60 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
 
 .sg-card {
   margin: 0;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--chroma-surface, var(--vp-c-bg-soft));
+  box-shadow: var(--chroma-shadow-sm, 0 1px 2px rgba(15, 23, 42, 0.04));
   cursor: zoom-in;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.sg-card:hover {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: var(--chroma-shadow-md, 0 6px 20px rgba(15, 23, 42, 0.07));
+  transform: translateY(-2px);
 }
 
 .sg-img-wrap {
+  position: relative;
   aspect-ratio: 16 / 9;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
+  border-radius: 7px;
   overflow: hidden;
   background: #0d0d10;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .sg-img-wrap img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sg-card:hover .sg-img-wrap img {
-  transform: scale(1.02);
+  transform: scale(1.03);
+}
+
+.sg-zoom-chip {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.sg-card:hover .sg-zoom-chip {
+  opacity: 1;
 }
 
 .sg-card figcaption {
@@ -151,19 +189,21 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
+  padding: 0 2px;
   font-size: 13px;
   color: var(--vp-c-text-2);
 }
 
 .sg-card figcaption strong {
   color: var(--vp-c-text-1);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .sg-card figcaption span {
   font-family: var(--vp-font-family-mono);
   font-size: 12px;
   color: var(--vp-c-text-3);
+  font-variant-numeric: tabular-nums;
 }
 
 .sg-modal {
@@ -176,13 +216,15 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
   justify-content: center;
   gap: 12px;
   padding: 28px;
-  background: rgba(17, 17, 20, 0.92);
+  background: rgba(9, 11, 16, 0.92);
+  backdrop-filter: blur(8px);
 }
 
 .sg-modal img {
   max-width: min(92vw, 1280px);
   max-height: 78vh;
-  border-radius: 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   object-fit: contain;
 }
 
@@ -191,7 +233,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
   max-width: 780px;
   text-align: center;
   font-size: 14px;
-  color: #e4e4e7;
+  color: #e2e8f0;
 }
 
 .sg-btn {
@@ -200,15 +242,15 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
   height: 40px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(32, 33, 39, 0.85);
-  color: #fafafa;
+  background: rgba(24, 27, 34, 0.88);
+  color: #f8fafc;
   font-size: 22px;
   line-height: 1;
   cursor: pointer;
 }
 
 .sg-btn:hover {
-  background: rgba(50, 54, 63, 0.95);
+  background: rgba(39, 44, 56, 0.96);
 }
 
 .sg-close { top: 20px; right: 20px; }
