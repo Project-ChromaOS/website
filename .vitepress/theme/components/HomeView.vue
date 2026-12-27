@@ -520,10 +520,10 @@ const ecosystem = computed(() => [
           <div class="hv-panel-label">{{ isEn ? 'COMMUNITY & LICENSE' : '社区与合规许可' }}</div>
           <h3 class="hv-panel-title">{{ isEn ? 'Join porting & open-source discussion' : '加入社区与设备移植交流' }}</h3>
           <p v-if="isEn">
-            Porting desktop Linux to another Snapdragon or ARM64 device? Join our QQ group or read the contribution guide. Code is licensed under <strong>MITNC-1.0</strong>; zero proprietary third-party OS images are stored or redistributed.
+            Porting desktop Linux to another Snapdragon or ARM64 device? Join our QQ group or read the contribution guide. Code is licensed under <strong>GPL-3.0</strong>; zero proprietary third-party OS images are stored or redistributed.
           </p>
           <p v-else>
-            正在为其他骁龙 / ARM64 设备适配桌面 Linux？欢迎加群交流或查阅贡献指南。项目代码采用 <strong>MITNC-1.0</strong> 协议发布，不存储或二次分发任何专有第三方系统镜像。
+            正在为其他骁龙 / ARM64 设备适配桌面 Linux？欢迎加群交流或查阅贡献指南。项目代码采用 <strong>GPL-3.0</strong> 协议发布，不存储或二次分发任何专有第三方系统镜像。
           </p>
           <div class="hv-panel-actions">
             <button type="button" class="hv-pill hv-pill--primary hv-pill--sm" @click="handleCopyQQ">
@@ -533,7 +533,7 @@ const ecosystem = computed(() => [
               {{ isEn ? 'Contributing ↗' : '贡献指南 ↗' }}
             </a>
             <a href="https://github.com/Project-ChromaOS/website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="hv-pill hv-pill--soft hv-pill--sm">
-              MITNC-1.0 ↗
+              GPL-3.0 ↗
             </a>
           </div>
         </div>

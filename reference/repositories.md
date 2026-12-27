@@ -23,4 +23,4 @@
 ## 基础设施赞助与合规
 
 - **赞助致谢**：特别感谢 [**Jtti**](https://www.jtti.cc) 慷慨赞助香港云服务器基础设施，支撑 [`repo.code002.xyz`](https://repo.code002.xyz) 与 `code002.xyz`。
-- **许可与声明**：相关代码采用 [**MITNC-1.0**](https://github.com/Project-ChromaOS/website/blob/main/LICENSE) 许可协议发布；仓库内不包含或二次分发任何专有第三方系统镜像。
+- **许可与声明**：相关代码采用 [**GPL-3.0**](https://github.com/Project-ChromaOS/website/blob/main/LICENSE) 许可协议发布；仓库内不包含或二次分发任何专有第三方系统镜像。

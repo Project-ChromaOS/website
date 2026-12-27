@@ -1,6 +1,6 @@
 # Project ChromaOS Official Website & Docs
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 
 Official bilingual documentation and landing site (`简体中文 / English`) for [**Project ChromaOS**](https://github.com/Project-ChromaOS), built with **VitePress + Vue 3** and served at [`https://code002.xyz`](https://code002.xyz).
 

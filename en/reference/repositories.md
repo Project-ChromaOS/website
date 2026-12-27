@@ -23,4 +23,4 @@ All components live under [`github.com/Project-ChromaOS`](https://github.com/Pro
 ## Infrastructure Sponsor & Compliance
 
 - **Sponsor**: Special thanks to [**Jtti**](https://www.jtti.cc) for generously sponsoring the Hong Kong cloud server powering [`repo.code002.xyz`](https://repo.code002.xyz) and `code002.xyz`.
-- **License**: Released under [**MITNC-1.0**](https://github.com/Project-ChromaOS/website/blob/main/LICENSE). Zero proprietary third-party OS images are stored or redistributed.
+- **License**: Released under [**GPL-3.0**](https://github.com/Project-ChromaOS/website/blob/main/LICENSE). Zero proprietary third-party OS images are stored or redistributed.

@@ -118,7 +118,7 @@ export default defineConfig({
         langMenuLabel: '切换语言',
         footer: {
           message:
-            '基于 <a href="https://github.com/Project-ChromaOS/website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MITNC-1.0</a> 许可协议发布 · 软件包镜像（<a href="https://repo.code002.xyz" target="_blank" rel="noopener noreferrer">repo.code002.xyz</a>）由 <a href="https://www.jtti.cc" target="_blank" rel="noopener noreferrer">Jtti</a> 赞助提供。',
+            '基于 <a href="https://github.com/Project-ChromaOS/website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0</a> 许可协议发布 · 软件包镜像（<a href="https://repo.code002.xyz" target="_blank" rel="noopener noreferrer">repo.code002.xyz</a>）由 <a href="https://www.jtti.cc" target="_blank" rel="noopener noreferrer">Jtti</a> 赞助提供。',
           copyright: 'Copyright © Project ChromaOS · <a href="https://code002.xyz">code002.xyz</a> · QQ 交流群：1092274657'
         }
       }
@@ -190,7 +190,7 @@ export default defineConfig({
         lastUpdated: { text: 'Last updated' },
         footer: {
           message:
-            'Released under the <a href="https://github.com/Project-ChromaOS/website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MITNC-1.0</a> License · Package mirror (<a href="https://repo.code002.xyz" target="_blank" rel="noopener noreferrer">repo.code002.xyz</a>) is sponsored by <a href="https://www.jtti.cc" target="_blank" rel="noopener noreferrer">Jtti</a>.',
+            'Released under the <a href="https://github.com/Project-ChromaOS/website/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0</a> License · Package mirror (<a href="https://repo.code002.xyz" target="_blank" rel="noopener noreferrer">repo.code002.xyz</a>) is sponsored by <a href="https://www.jtti.cc" target="_blank" rel="noopener noreferrer">Jtti</a>.',
           copyright: 'Copyright © Project ChromaOS · <a href="https://code002.xyz">code002.xyz</a> · QQ Group: 1092274657'
         }
       }
