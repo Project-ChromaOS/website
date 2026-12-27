@@ -173,12 +173,12 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
         <div class="hs-metric-lbl">{{ isEn ? 'Near-mainline kernel & DTS' : '近主线内核与 SM8750 DTS' }}</div>
       </div>
       <div class="hs-metric">
-        <div class="hs-metric-val">ChromaVK 27.0</div>
-        <div class="hs-metric-lbl">{{ isEn ? 'Open Vulkan 1.4 + RustiCL' : '开源 Vulkan 1.4 + RustiCL' }}</div>
+        <div class="hs-metric-val">ChromaVK 27.0-34</div>
+        <div class="hs-metric-lbl">{{ isEn ? 'Vulkan 1.4 · DXR 1.2 · PRISM K2' : 'Vulkan 1.4 · DXR 1.2 · PRISM K2' }}</div>
       </div>
       <div class="hs-metric">
-        <div class="hs-metric-val">vkmark 25,134</div>
-        <div class="hs-metric-lbl">{{ isEn ? 'FurMark 1080p 34.7–36 FPS' : 'FurMark 1080p 34.7–36 FPS' }}</div>
+        <div class="hs-metric-val">Prism K2 Flash-400K</div>
+        <div class="hs-metric-lbl">{{ isEn ? '3.37–5.18 ms/f amortized · 2×2 HR' : '隔帧 3.37–5.18 ms · 2×2 子像素 HR' }}</div>
       </div>
       <div class="hs-metric">
         <div class="hs-metric-val">3200×2136</div>

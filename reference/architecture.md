@@ -8,7 +8,8 @@ Project ChromaOS 将上层桌面环境与设备板级启用解耦，同时支持
 | --- | --- | --- |
 | **编排层** | [`build`](https://github.com/Project-ChromaOS/build) | 统一 `./compile.sh` 入口、Docker 环境、`TASK=new-board` / `TASK=validate` |
 | **发行版层** | [`OS`](https://github.com/Project-ChromaOS/OS) | Fedora 45 `aarch64` 根文件系统、KDE Plasma 6 / GNOME Wayland 与 OOBE 打包 |
-| **图形与计算层** | [`Mesa-Chromaos`](https://github.com/Project-ChromaOS/Mesa-Chromaos) | ChromaVK Vulkan 1.4 驱动与面向 Adreno 830 优化的 Mesa 27.0 栈 |
+| **图形与计算层** | [`Mesa-Chromaos`](https://github.com/Project-ChromaOS/Mesa-Chromaos) | ChromaVK Vulkan 1.4 驱动（DXR 1.2、Mesh Shader、`VK_CHROMA_prism`）与 Mesa 27.0 栈 |
+| **PRISM K2 / 游戏层** | [`Prism`](https://github.com/Project-ChromaOS/Prism) / `chromaos-gaming` | Prism K2 Flash-400K / Pro-600k 超分权重、Track B 2×–4× 帧生成桥接、Chroma Gaming 与 HUD |
 | **核心移植层** | [`ChromaOS`](https://github.com/Project-ChromaOS/ChromaOS) | 静态 ARM64 `initramfs`、ELF/启动/ARC++ 运行时修补器、`soc/` GPU 配置 |
 | **共享固件池** | [`firmware`](https://github.com/Project-ChromaOS/firmware) | 去重管理的 `common/`、`wlan/`、`soc/` 与板级 `/lib/firmware` 集合 |
 | **内核层** | [`linux-chromaos`](https://github.com/Project-ChromaOS/linux-chromaos) | 近主线内核树、DTS 设备树、分层 `.config` 与打包脚本 |

@@ -41,3 +41,11 @@ The default entry specifies `chroma.partlabel=linux`. If you placed `chromaos/ch
 1. Reboot, select **`Xiaomi Pad 8 Pro (ChromaOS 45 OOBE)`** in **Visor**.
 2. Connect to Wi-Fi and choose KDE Plasma 6, GNOME, or Minimal in the setup wizard.
 3. Default source-build credentials (for reference when building debug images locally): user `chroma` / password `chromaos`, `root` / password `chromaos`.
+
+## Keeping ChromaOS Updated (Mesa ChromaVK & PRISM K2)
+
+Once booted into the desktop, pull the latest signed **Mesa ChromaVK `27.0.0-34`**, **Prism K2 Flash-400K / Pro-600k** weights, and **Chroma Gaming** panel at any time:
+
+```bash
+sudo dnf upgrade --refresh
+```

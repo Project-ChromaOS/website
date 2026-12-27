@@ -103,11 +103,19 @@ const ecosystem = computed(() => [
   },
   {
     name: 'Mesa-Chromaos',
-    tag: 'Vulkan 1.4',
+    tag: 'Vulkan 1.4 · K2',
     href: 'https://github.com/Project-ChromaOS/Mesa-Chromaos',
     desc: isEn.value
-      ? 'ChromaVK Vulkan 1.4 driver and Adreno 830-tuned Mesa 27.0 graphics stack.'
-      : 'ChromaVK Vulkan 1.4 驱动与面向 Adreno 830 优化的 Mesa 27.0 图形栈。'
+      ? 'ChromaVK Vulkan 1.4 driver (DXR 1.2, Mesh Shader, VK_CHROMA_prism K2 SR & 2×–4× FG) for Adreno 830.'
+      : 'ChromaVK Vulkan 1.4 驱动（DXR 1.2 光追、Mesh Shader、VK_CHROMA_prism K2 超分与 2×–4× 插帧）。'
+  },
+  {
+    name: 'Prism',
+    tag: 'K2 Flash / Pro',
+    href: 'https://github.com/Project-ChromaOS/Prism',
+    desc: isEn.value
+      ? 'Open-source PRISM K2 neural super-resolution weights (Flash-400K / Pro-600k), Hexagon V79 prismd, and tests.'
+      : '开源 PRISM K2 神经网络超分权重（Flash-400K / Pro-600k）、Hexagon V79 NPU 守护进程与基准测试。'
   },
   {
     name: 'UEFI-ChromaOS',
@@ -124,14 +132,6 @@ const ecosystem = computed(() => [
     desc: isEn.value
       ? 'Near-mainline ARM64 kernel tree, SM8750 / piano DTS, and layered Kconfig fragments.'
       : '近主线 ARM64 内核树、SM8750 / piano 设备树与分层 Kconfig 配置。'
-  },
-  {
-    name: 'device-xiaomi-piano',
-    tag: 'Device BSP',
-    href: 'https://github.com/Project-ChromaOS/device-xiaomi-piano',
-    desc: isEn.value
-      ? 'Reference board configs, piano-touchd userspace daemon, udev rules, and ALSA UCM2.'
-      : '小米平板 8 Pro 参考板级配置、piano-touchd 触控守护进程与 ALSA UCM2。'
   },
   {
     name: 'Devices Wiki',
@@ -329,19 +329,19 @@ const ecosystem = computed(() => [
               <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2" />
             </svg>
           </div>
-          <h3>{{ isEn ? 'Open Graphics, Video & Sensors' : '全开源图形、硬解与传感器栈' }}</h3>
+          <h3>{{ isEn ? 'Open Graphics, PRISM K2 & Video' : '全开源图形、PRISM K2 超分与硬解栈' }}</h3>
           <p>
             {{
               isEn
-                ? 'No downstream kgsl-3d0 dependency. Ships Mesa ChromaVK 27.0.0-17, Qualcomm Iris V4L2 M2M VA-API hardware decode/encode, and ADSP Sensor Core auto-rotation.'
-                : '摆脱下游闭源 kgsl-3d0 依赖，集成 Mesa ChromaVK 27.0.0-17、Qualcomm Iris V4L2 M2M VA-API 硬解编码以及 ADSP 传感器自动旋转。'
+                ? 'No downstream kgsl-3d0 dependency. Ships Mesa ChromaVK 27.0.0-34 (DXR 1.2, Mesh Shader, VK_CHROMA_prism), open-source Prism K2 Flash-400K / Pro-600k neural SR & Track B 2×–4× frame generation, Chroma Gaming panel, and Iris VA-API.'
+                : '摆脱下游闭源 kgsl-3d0 依赖，集成 Mesa ChromaVK 27.0.0-34（DXR 1.2 光追、Mesh Shader、VK_CHROMA_prism）、开源 Prism K2 Flash-400K / Pro-600k 神经网络超分与 Track B 2×–4× 帧生成、Chroma Gaming 面板与 Iris VA-API。'
             }}
           </p>
           <div class="hv-chips">
-            <span>drm/msm</span>
-            <span>ChromaVK 27.0.0-17</span>
-            <span>chromaos-vaapi-iris-1.1.0-4</span>
-            <span>libssc-0.4.4</span>
+            <span>ChromaVK 27.0.0-34</span>
+            <span>Prism K2 Flash-400K</span>
+            <span>Track B 2×–4× FG</span>
+            <span>Chroma Gaming</span>
           </div>
         </article>
 
@@ -469,7 +469,7 @@ const ecosystem = computed(() => [
           <h2>{{ isEn ? 'Open-source repositories & wiki' : '开源仓库与协作百科' }}</h2>
         </div>
         <a :href="`${prefix}/reference/repositories`" class="hv-link-more">
-          {{ isEn ? 'View all 12 repos →' : '查看全部仓库 →' }}
+          {{ isEn ? 'View all repos & weights →' : '查看全部仓库与开源权重 →' }}
         </a>
       </div>
 

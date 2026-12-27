@@ -41,3 +41,11 @@ rm -rf /mnt/linux/esp /mnt/linux/SHA256SUMS.txt
 1. 重启平板进入 **Visor** 启动菜单，选择 **`Xiaomi Pad 8 Pro (ChromaOS 45 OOBE)`**。
 2. 连接 Wi-Fi 后，在图形向导中选择桌面环境（KDE Plasma 6 / GNOME / Minimal）并完成在线安装。
 3. 本机默认构建账户（仅用于从源码自建调试镜像时参考）：用户 `chroma` / 密码 `chromaos`，`root` / 密码 `chromaos`。
+
+## 后续在线更新（含 Mesa ChromaVK 与 PRISM K2）
+
+进入桌面后，只需在终端执行以下命令（或在 KDE Discover 中更新）即可从官方签名源获取最新 **Mesa ChromaVK `27.0.0-34`**、**Prism K2 Flash-400K / Pro-600k** 权重与 **Chroma Gaming** 面板：
+
+```bash
+sudo dnf upgrade --refresh
+```

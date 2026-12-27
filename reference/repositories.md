@@ -4,8 +4,11 @@
 
 | 仓库 / 服务 | 技术栈 | 说明 |
 | --- | --- | --- |
-| [`OS`](https://github.com/Project-ChromaOS/OS) | Fedora 45 / RPM | 独立 ARM64 Linux 发行版（`dnf5`、KDE Plasma 6 / GNOME Wayland 与 OOBE 发布） |
-| [`Mesa-Chromaos`](https://github.com/Project-ChromaOS/Mesa-Chromaos) | Mesa 27.0 / Vulkan 1.4 | ChromaVK Vulkan 1.4 驱动与面向 Adreno 830 优化的开源图形栈 |
+| [`OS`](https://github.com/Project-ChromaOS/OS) | Fedora 45 / RPM | 独立 ARM64 Linux 发行版（`dnf5`、KDE Plasma 6 / GNOME Wayland、Chroma Gaming / HUD 与 OOBE 发布） |
+| [`Mesa-Chromaos`](https://github.com/Project-ChromaOS/Mesa-Chromaos) | Mesa 27.0 / Vulkan 1.4 | ChromaVK Vulkan 1.4 驱动（DXR 1.2 光追、Mesh Shader、`VK_CHROMA_prism` K2 超分与 2×–4× 插帧） |
+| [`Prism`](https://github.com/Project-ChromaOS/Prism) | C / Hexagon HVX | `VK_CHROMA_prism` 头文件、Hexagon V79 NPU 守护进程 `prismd` 与实机测试工具 |
+| [`Prism K2 Flash-400K`](https://huggingface.co/mycode002/Prism-K2-Flash-400K) | FP16 / PRSN v7 (GPL-3.0) | 默认高帧 2×2 子像素 HR 神经网络超分权重（367K，0.70 MB，Adreno 830 隔帧 3.37–5.18 ms） |
+| [`Prism K2 Pro-600k`](https://huggingface.co/mycode002/Prism-K2-Pro-600K) | FP16 / PRSN v6 (GPL-3.0) | 旗舰画质 2×2 子像素 HR 神经网络超分权重（593K，1.13 MB，1.5×/2.0× 高锐度画质） |
 | [`repo.code002.xyz`](https://repo.code002.xyz) | GPG-signed DNF | 官方签名 RPM 软件包镜像仓库（公共 `aarch64` 与机型包） |
 | [`build`](https://github.com/Project-ChromaOS/build) | Bash / Python | 统一多设备元构建系统（`./compile.sh`）与 Docker 构建环境 |
 | [`ChromaOS`](https://github.com/Project-ChromaOS/ChromaOS) | Python / C | 通用静态 `initramfs`、ELF/ARC++ 动态修补器与 GPT/ESP 校验器 |

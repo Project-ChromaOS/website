@@ -4,8 +4,11 @@ All components live under [`github.com/Project-ChromaOS`](https://github.com/Pro
 
 | Repository / Service | Stack | Description |
 | --- | --- | --- |
-| [`OS`](https://github.com/Project-ChromaOS/OS) | Fedora 45 / RPM | Standalone ARM64 Linux distro (`dnf5`, KDE Plasma 6 / GNOME Wayland & OOBE releases) |
-| [`Mesa-Chromaos`](https://github.com/Project-ChromaOS/Mesa-Chromaos) | Mesa 27.0 / Vulkan 1.4 | ChromaVK Vulkan 1.4 driver and Mesa 27.0 stack tuned for Adreno 830 |
+| [`OS`](https://github.com/Project-ChromaOS/OS) | Fedora 45 / RPM | Standalone ARM64 Linux distro (`dnf5`, KDE Plasma 6 / GNOME Wayland, Chroma Gaming / HUD & OOBE releases) |
+| [`Mesa-Chromaos`](https://github.com/Project-ChromaOS/Mesa-Chromaos) | Mesa 27.0 / Vulkan 1.4 | ChromaVK Vulkan 1.4 driver (DXR 1.2, Mesh Shader, `VK_CHROMA_prism` K2 SR & 2×–4× FG) for Adreno 830 |
+| [`Prism`](https://github.com/Project-ChromaOS/Prism) | C / Hexagon HVX | `VK_CHROMA_prism` header, Hexagon V79 NPU daemon (`prismd`), and hardware smoke tests |
+| [`Prism K2 Flash-400K`](https://huggingface.co/mycode002/Prism-K2-Flash-400K) | FP16 / PRSN v7 (GPL-3.0) | Default high-FPS True 2×2 Sub-Pixel HR neural SR weights (367K, 0.70 MB, 3.37–5.18 ms/f amortized) |
+| [`Prism K2 Pro-600k`](https://huggingface.co/mycode002/Prism-K2-Pro-600K) | FP16 / PRSN v6 (GPL-3.0) | Flagship-quality True 2×2 Sub-Pixel HR neural SR weights (593K, 1.13 MB) |
 | [`repo.code002.xyz`](https://repo.code002.xyz) | GPG-signed DNF | Official signed RPM package mirror (shared `aarch64` & board packages) |
 | [`build`](https://github.com/Project-ChromaOS/build) | Bash / Python | Unified multi-device meta-builder (`./compile.sh`) and Docker workspace |
 | [`ChromaOS`](https://github.com/Project-ChromaOS/ChromaOS) | Python / C | Universal static `initramfs`, ELF/ARC++ patchers & GPT/ESP verifier |

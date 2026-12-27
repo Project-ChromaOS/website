@@ -8,7 +8,8 @@ Project ChromaOS decouples desktop userland from mobile board enablement, suppor
 | --- | --- | --- |
 | **Orchestrator** | [`build`](https://github.com/Project-ChromaOS/build) | Single `./compile.sh` entrypoint, Docker workspace, `TASK=new-board` / `TASK=validate` |
 | **Distribution** | [`OS`](https://github.com/Project-ChromaOS/OS) | Fedora 45 `aarch64` rootfs, KDE Plasma 6 / GNOME Wayland, and OOBE releases |
-| **Graphics Stack** | [`Mesa-Chromaos`](https://github.com/Project-ChromaOS/Mesa-Chromaos) | ChromaVK Vulkan 1.4 driver and Adreno 830-tuned Mesa 27.0 stack |
+| **Graphics Stack** | [`Mesa-Chromaos`](https://github.com/Project-ChromaOS/Mesa-Chromaos) | ChromaVK Vulkan 1.4 driver (DXR 1.2, Mesh Shader, `VK_CHROMA_prism`) and Adreno 830-tuned Mesa 27.0 |
+| **PRISM K2 / Gaming** | [`Prism`](https://github.com/Project-ChromaOS/Prism) / `chromaos-gaming` | Prism K2 Flash-400K / Pro-600k weights, Track B 2×–4× FG bridge, Chroma Gaming launcher & HUD |
 | **Core Builder** | [`ChromaOS`](https://github.com/Project-ChromaOS/ChromaOS) | Static ARM64 `initramfs`, runtime ELF/ARC++ patchers, `soc/` GPU profiles |
 | **Firmware Pool** | [`firmware`](https://github.com/Project-ChromaOS/firmware) | Deduplicated `common/`, `wlan/`, `soc/`, and board `/lib/firmware` sets |
 | **Kernel** | [`linux-chromaos`](https://github.com/Project-ChromaOS/linux-chromaos) | Near-mainline kernel sources, DTS files, layered `.config` fragments |
