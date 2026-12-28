@@ -17,7 +17,7 @@
 
 命令会生成：
 
-1. `device-<vendor>-<codename>/`（含 `device.yaml`、`flash.sh` 与叠加目录）
+1. `device_<vendor>/<codename>/`（含 `device.yaml`、`flash.sh` 与叠加目录）
 2. `build/boards/<vendor>-<codename>.yaml`（统一构建配方）
 
 ## 二、内核适配与关键配置（`linux-chromaos`）
@@ -26,7 +26,7 @@
 
 ```sh
 bash scripts/package-chroma.sh \
-  --device-dir ../device-<vendor>-<codename> \
+  --device-dir ../device_<vendor>/<codename> \
   --dtb qcom/<board>.dtb \
   --configs "sm8750-desktop.config <board>.config"
 ```

@@ -17,7 +17,7 @@ From a workspace containing `build/`, `ChromaOS/`, and `firmware/`:
 
 This creates:
 
-1. `device-<vendor>-<codename>/` (`device.yaml`, `flash.sh`, overlay layout)
+1. `device_<vendor>/<codename>/` (`device.yaml`, `flash.sh`, overlay layout)
 2. `build/boards/<vendor>-<codename>.yaml`
 
 ## 2. Kernel & Required Configs (`linux-chromaos`)
@@ -26,7 +26,7 @@ Use `scripts/package-chroma.sh` to merge layered Kconfig fragments and bundle `I
 
 ```sh
 bash scripts/package-chroma.sh \
-  --device-dir ../device-<vendor>-<codename> \
+  --device-dir ../device_<vendor>/<codename> \
   --dtb qcom/<board>.dtb \
   --configs "sm8750-desktop.config <board>.config"
 ```

@@ -15,7 +15,7 @@ Project ChromaOS 将上层桌面环境与设备板级启用解耦，同时支持
 | **内核层** | [`linux-chromaos`](https://github.com/Project-ChromaOS/linux-chromaos) | 近主线内核树、DTS 设备树、分层 `.config` 与打包脚本 |
 | **引导层** | [`UEFI-ChromaOS`](https://github.com/Project-ChromaOS/UEFI-ChromaOS) | `Mu-Silicium` + 按键 `selector` + **Visor** 启动管理器 |
 | **原生容器层** | [`cros-container`](https://github.com/Project-ChromaOS/cros-container) | 无 KVM 的命名空间 Debian 13 容器守护进程（替代 `crosvm`） |
-| **板级仓库** | `device-<vendor>-<codename>` | `device.yaml`、内核/DTB/模块、UCM2 音频、触控与系统调优服务 |
+| **板级仓库** | `device_<vendor>/<codename>` | 按厂商汇总仓库，内含 `device.yaml`、内核/DTB/模块、UCM2 音频、触控与系统调优服务 |
 
 ## 双启动引导链路（Loopback 模式）
 

@@ -16,7 +16,8 @@
 | [`linux-chromaos`](https://github.com/Project-ChromaOS/linux-chromaos) | Linux 7.4-rc6 | 近主线 ARM64 内核树、SM8750 / `piano` DTS 与分层 Kconfig |
 | [`firmware`](https://github.com/Project-ChromaOS/firmware) | YAML / Python | 按芯片组与板型去重管理的共享 `/lib/firmware` 仓库 |
 | [`cros-container`](https://github.com/Project-ChromaOS/cros-container) | Python / Shell | 无需 KVM 的 Debian 13 容器守护进程，含 `xwayland-run` 与 Vulkan 直通 |
-| [`device-xiaomi-piano`](https://github.com/Project-ChromaOS/device-xiaomi-piano) | Device BSP | 小米平板 8 Pro（`piano / sm8750`）参考板级配置与硬件守护工具 |
+| [`device_xiaomi`](https://github.com/Project-ChromaOS/device_xiaomi) | Device BSP | 小米设备树仓库 — 含小米平板 8 Pro（`piano/ sm8750`）参考板级配置与硬件守护工具 |
+| [`device_samsung`](https://github.com/Project-ChromaOS/device_samsung) | Device BSP | 三星设备树仓库（按 `<codename>/` 目录提交，欢迎 `gts7fewifi/` 等社区 PR） |
 | [`docs`](https://github.com/Project-ChromaOS/docs) | EN / 简体中文 | 完整架构解析、多设备移植手册与故障排查文档 |
 | [`website`](https://github.com/Project-ChromaOS/website) | VitePress / Vue 3 | Project ChromaOS 官方网站与文档站点（`code002.xyz`） |
 

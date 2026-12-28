@@ -48,6 +48,6 @@ sudo ./compile.sh BOARD=xiaomi-piano TASK=verify
 
 ## Notes
 
-- Building **ChromaOS 45** (`Project-ChromaOS/OS`) requires sibling checkouts of `device-xiaomi-piano/` and `firmware/`.
+- Building **ChromaOS 45** (`Project-ChromaOS/OS`) requires sibling checkouts of `device_xiaomi/` (with `piano/`) and `firmware/`.
 - Pass `PROFILE=gaming` to `OS/build.sh` to include `vulkan-tools`, `mangohud`, `gamemode`, `gamescope`, `waydroid`, and `fex-emu`.
 - No proprietary third-party OS images are stored or redistributed in Project ChromaOS repositories.

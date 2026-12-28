@@ -48,6 +48,6 @@ sudo ./compile.sh BOARD=xiaomi-piano TASK=verify
 
 ## 常用构建说明
 
-- 构建 **ChromaOS 45**（`Project-ChromaOS/OS`）时，同级目录需备齐 `device-xiaomi-piano/` 与 `firmware/` 仓库。
+- 构建 **ChromaOS 45**（`Project-ChromaOS/OS`）时，同级目录需备齐 `device_xiaomi/`（含 `piano/`）与 `firmware/` 仓库。
 - 需要 GPU 性能测试与游戏工具链时，可在 `OS/build.sh` 中附加 `PROFILE=gaming`（包含 `vulkan-tools`、`mangohud`、`gamemode`、`gamescope`、`waydroid`、`fex-emu`）。
 - 本仓库不包含任何专有第三方系统镜像，通用移植脚本需用户自行提供合规开源目标镜像。

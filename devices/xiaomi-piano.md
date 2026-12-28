@@ -38,7 +38,7 @@
 
 ## 关联仓库
 
-- [`device-xiaomi-piano`](https://github.com/Project-ChromaOS/device-xiaomi-piano) — 板级配置、`piano-touchd`、`udev` 与 ALSA UCM2
+- [`device_xiaomi/piano`](https://github.com/Project-ChromaOS/device_xiaomi/tree/main/piano) — 板级配置、`piano-touchd`、`udev` 与 ALSA UCM2
 - [`Mesa-Chromaos`](https://github.com/Project-ChromaOS/Mesa-Chromaos) & [`Prism`](https://github.com/Project-ChromaOS/Prism) — ChromaVK 27.0 驱动、`VK_CHROMA_prism` 与 `prismd`
 - [**Prism K2 Flash-400K**](https://huggingface.co/mycode002/Prism-K2-Flash-400K) & [**Prism K2 Pro-600k**](https://huggingface.co/mycode002/Prism-K2-Pro-600K) — Hugging Face GPL-3.0 开源神经网络超分权重
 - [`UEFI-ChromaOS`](https://github.com/Project-ChromaOS/UEFI-ChromaOS) — `Mu-Silicium` + `selector` + Visor 引导包

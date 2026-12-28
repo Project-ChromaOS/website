@@ -15,7 +15,7 @@ Project ChromaOS decouples desktop userland from mobile board enablement, suppor
 | **Kernel** | [`linux-chromaos`](https://github.com/Project-ChromaOS/linux-chromaos) | Near-mainline kernel sources, DTS files, layered `.config` fragments |
 | **Bootloader** | [`UEFI-ChromaOS`](https://github.com/Project-ChromaOS/UEFI-ChromaOS) | `Mu-Silicium` + key `selector` + **Visor** boot manager |
 | **Native Container** | [`cros-container`](https://github.com/Project-ChromaOS/cros-container) | KVM-free namespace Debian 13 container daemon replacing `crosvm` |
-| **Board Package** | `device-<vendor>-<codename>` | `device.yaml`, kernel/DTB/modules, UCM2 audio, touch & tuning services |
+| **Board Package** | `device_<vendor>/<codename>` | Per-vendor repo with `device.yaml`, kernel/DTB/modules, UCM2 audio, touch & tuning services |
 
 ## Dual-Boot Sequence (Loopback Mode)
 

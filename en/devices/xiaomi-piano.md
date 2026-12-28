@@ -38,7 +38,7 @@ All runs execute locally on device with zero cloud streaming. Click any shot to 
 
 ## Related Repositories
 
-- [`device-xiaomi-piano`](https://github.com/Project-ChromaOS/device-xiaomi-piano) — board configs, `piano-touchd`, `udev`, and ALSA UCM2
+- [`device_xiaomi/piano`](https://github.com/Project-ChromaOS/device_xiaomi/tree/main/piano) — board configs, `piano-touchd`, `udev`, and ALSA UCM2
 - [`Mesa-Chromaos`](https://github.com/Project-ChromaOS/Mesa-Chromaos) & [`Prism`](https://github.com/Project-ChromaOS/Prism) — ChromaVK 27.0 driver, `VK_CHROMA_prism`, and `prismd`
 - [**Prism K2 Flash-400K**](https://huggingface.co/mycode002/Prism-K2-Flash-400K) & [**Prism K2 Pro-600k**](https://huggingface.co/mycode002/Prism-K2-Pro-600K) — GPL-3.0 open neural SR weights on Hugging Face
 - [`UEFI-ChromaOS`](https://github.com/Project-ChromaOS/UEFI-ChromaOS) — `Mu-Silicium` + `selector` + Visor boot package
